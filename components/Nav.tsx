@@ -2,7 +2,6 @@
 import Link from "next/link";
 import Wrapper from "./Wrapper";
 import { usePathname } from "next/navigation";
-import path from "path";
 
 const navLinks = [
   {
@@ -33,23 +32,23 @@ function Nav() {
           {/* header */}
           <div>
             <h1 className=" font-black font-sans text-2xl text-blue-950">
-              NExt App
+              Next Commerce
             </h1>
           </div>
           {/* nav */}
           <div className="font-medium ease-in-out">
             {navLinks.map((navLink, index) => {
+              const isActive =
+                navLink.path === "/"
+                  ? currPath === "/"
+                  : currPath === navLink.path ||
+                    currPath.startsWith(navLink.path + "/");
+
               return (
                 <Link
                   key={index}
                   href={navLink.path}
-                  className={`${
-                    navLink.path === "/"
-                      ? currPath === "/"
-                      : currPath.startsWith(navLink.path)
-                        ? "font-bold"
-                        : ""
-                  } hover:font-semibold mr-10 text-blue-950`}
+                  className={`${isActive ? "font-bold" : ""} hover:font-semibold mr-10 text-blue-950 `}
                 >
                   {navLink.title}
                 </Link>

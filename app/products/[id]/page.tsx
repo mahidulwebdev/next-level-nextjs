@@ -2,12 +2,35 @@ import { fetchProducts } from "@/components/handleFetch";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+export async function generateMetadata({ params }: any) {
+  const { id } = await params;
+  const product = await fetchProducts(id);
+
+  return {
+    title: product?.title,
+    description: product?.description,
+    keywords: product?.tags,
+    openGraph: {
+      title: product?.title,
+      description: product?.description,
+      images: product?.images,
+      tags: product?.tags,
+      url: "http://localhost:3000/",
+    },
+    twitter: {
+      title: product?.title,
+      description: product?.description,
+      creator: "Next Commerce",
+      images: product?.images,
+      card: "summary_large_image",
+    },
+  };
+}
+
 export default async function page({ params }: any) {
   const { id } = await params;
   const product = await fetchProducts(id);
   if (!product?.id) return notFound();
-
-  product;
 
   return (
     <main className="min-h-screen bg-gray-50">

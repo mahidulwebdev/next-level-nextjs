@@ -1,5 +1,24 @@
 import { fetchProducts } from "@/components/handleFetch";
+import { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Product's",
+  openGraph: {
+    title: "Product's",
+    description: "This is product page",
+    images: [],
+    tags: [],
+    url: "http://localhost:3000/",
+  },
+  twitter: {
+    title: "Product's",
+    description: "This is product page",
+    creator: "Next Commerce",
+    images: [],
+    card: "summary_large_image",
+  },
+};
 
 async function Products() {
   const data = await fetchProducts();
